@@ -9,11 +9,11 @@ Version 1.05
 www.smartkarshak.com
 
 ### How do I get set up? ###
-prerequisites to compile this project.
-1 Linux shell
-2 Python 2.7 or above
-3 eclipse CDT for code development, it is optional any IDE can be used.
-4 USBtoSerial port
+prerequisites to compile this project. <br>
+1 Linux shell <br>
+2 Python 2.7 or above <br>
+3 eclipse CDT for code development, it is optional any IDE can be used. <br>
+4 USBtoSerial port <br>
 
 first clone the project into appropriate directory using the follwoing commands
 	git clone https://smartkarshak@bitbucket.org/smartkarshak/smartkarshakfirmware.git
