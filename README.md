@@ -13,13 +13,13 @@ www.smartkarshak.com
 2 Python 2.7 or above  
 3 eclipse CDT for code development, it is optional any IDE can be used.  
 4 USBtoSerial port  
-
+<
 first clone the project into appropriate directory using the follwoing commands  
-	?ts=8 *git clone https://smartkarshak@bitbucket.org/smartkarshak/smartkarshakfirmware.git*  
+	>*git clone https://smartkarshak@bitbucket.org/smartkarshak/smartkarshakfirmware.git*  <  
 
 goto directory Firmware using the follwing commands  
-	?ts=8 *cd smartkarshakfirmware*  
-	?ts=8 *cd Firmware*  
+	>*cd smartkarshakfirmware*  <  
+	>*cd Firmware*  <
 	
 and use the following commands for appropriate build targets.  
 
