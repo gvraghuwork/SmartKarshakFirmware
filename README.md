@@ -43,7 +43,7 @@ $ make rebuild
 **help:**  
 ```sh
 $ make help
- ```
+```
 #### The default serial port would be USB2UART located at /dev/ttyUSB0  if not use the appropriate commands to use the relavent port ####
 **add user to dialout group to use serial port with the following command**
 ```sh
