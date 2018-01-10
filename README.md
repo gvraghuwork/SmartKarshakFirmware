@@ -14,12 +14,12 @@ www.smartkarshak.com
 3 eclipse CDT for code development, it is optional any IDE can be used.  
 4 USBtoSerial port  
 
-first clone the project into appropriate directory using the follwoing commands
-	*git clone https://smartkarshak@bitbucket.org/smartkarshak/smartkarshakfirmware.git*  
+first clone the project into appropriate directory using the follwoing commands  
+	?ts=8 *git clone https://smartkarshak@bitbucket.org/smartkarshak/smartkarshakfirmware.git*  
 
 goto directory Firmware using the follwing commands  
-	*cd smartkarshakfirmware*  
-	*cd Firmware*  
+	?ts=8 *cd smartkarshakfirmware*  
+	?ts=8 *cd Firmware*  
 	
 and use the following commands for appropriate build targets.  
 
