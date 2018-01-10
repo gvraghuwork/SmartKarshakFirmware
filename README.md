@@ -9,7 +9,7 @@ Version 1.05
 www.smartkarshak.com  
 
 ### prerequisites to compile this project. ###  
-1 Linux shell  
+>1 Linux shell  
 2 Python 2.7 or above  
 3 eclipse CDT for code development, it is optional any IDE can be used.  
 4 USBtoSerial port  
