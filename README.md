@@ -10,16 +10,16 @@ www.smartkarshak.com
 
 ### prerequisites to compile this project. ###  
 >1 Linux shell  
-2 Python 2.7 or above  
-3 eclipse CDT for code development, it is optional any IDE can be used.  
-4 USBtoSerial port  
-<
+>2 Python 2.7 or above  
+>3 eclipse CDT for code development, it is optional any IDE can be used.  
+>4 USBtoSerial port  
+
 first clone the project into appropriate directory using the follwoing commands  
-	>*git clone https://smartkarshak@bitbucket.org/smartkarshak/smartkarshakfirmware.git*  <  
+	>*git clone https://smartkarshak@bitbucket.org/smartkarshak/smartkarshakfirmware.git*  
 
 goto directory Firmware using the follwing commands  
-	>*cd smartkarshakfirmware*  <  
-	>*cd Firmware*  <
+	>*cd smartkarshakfirmware*  
+	>*cd Firmware*  
 	
 and use the following commands for appropriate build targets.  
 
