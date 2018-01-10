@@ -1,6 +1,6 @@
 # README #
 This Repository contains all source code, Toolchains and flash programming tool needed for Smart Karshak hardware.   
-### What is this repository for? ###  
+### Repository Details ###  
 - Version 1.05  
 - www.smartkarshak.com  
 ### Prerequisites to compile this project. ###  
@@ -15,8 +15,8 @@ $ git clone https://smartkarshak@bitbucket.org/smartkarshak/smartkarshakfirmware
 ```
 ##### Goto directory Firmware using the follwing commands  
 ```sh
-$ cd smartkarshakfirmware*  
-$ cd Firmware*  
+$ cd smartkarshakfirmware 
+$ cd Firmware 
 ```
 ##### Use the following commands for appropriate build targets. #####  
 #
@@ -27,19 +27,19 @@ $ make
 **Erase Flash:**  
 ```sh
 $ make erase_flash
-```
+```  
 **Program the device:**  
- ```sh
+```sh
 $ make flash
-```
+```  
 **clean:**  
 ```sh 
 $ make clean
-```
+```  
 **rebuild:**  
 ```sh 
 $ make rebuild
-```
+```  
 **help:**  
 ```sh
 $ make help
