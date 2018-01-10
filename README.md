@@ -4,8 +4,8 @@ This Repository contains all source code, Toolchains and flash programming tool 
 
 ### What is this repository for? ###
 
-Quick summary
 Version 1.05
+
 www.smartkarshak.com
 
 ### How do I get set up? ###
