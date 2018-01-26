@@ -1,7 +1,7 @@
 # README #
 This Repository contains all source code, Toolchains and flash programming tool needed for Smart Karshak hardware.   
 ### Repository Details ###  
-- Version 1.05  
+- Version 1.06  
 - www.smartkarshak.com  
 ### Prerequisites to compile this project. ###  
  1. Linux shell  

@@ -46,6 +46,7 @@ void http_get_task(void *pvParameters)
         if(SysDebugOn == 1)
         	printf("Running DNS lookup for %s...\r\n", ddnsserver);
 
+
         int err = getaddrinfo(ddnsserver, "80", &hints, &res);
 
         if (err != 0 || res == NULL) {
@@ -122,9 +123,9 @@ void http_get_task(void *pvParameters)
 		freeaddrinfo(res);
         strcat(http_get_req,"GET ");
    //     strcat(http_get_req,"http://api.dynu.com/nic/update?hostname=");
-        strcat(http_get_req,"http://");
-        strcat(http_get_req,ddnsserver);
-        strcat(http_get_req,"/nic/update?hostname=");
+   //     strcat(http_get_req,"http://");
+        strcat(http_get_req,IpUpdateURL);
+        strcat(http_get_req,"?hostname=");
 //        strcat(http_get_req,"srelectronicslab1.ddnsfree.com");
         strcat(http_get_req,SecDomain);
         strcat(http_get_req,".");

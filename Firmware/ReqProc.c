@@ -179,6 +179,7 @@ void ReqProc(char *rcv_buf,char *send_buf, int len)
 	        			||(jsonget(rcv_buf,jtokens,"ddnspass",ddnspass,r)==-1)
 	        			||(jsonget(rcv_buf,jtokens,"ipgetURL",ipgetURL,r)==-1)
 	        			||(jsonget(rcv_buf,jtokens,"DnsUpdateInterval",DnsUpdateInterval,r)==-1)
+	        			||(jsonget(rcv_buf,jtokens,"IpUpdateURL",IpUpdateURL,r)==-1)
 						)
 	        		{
 
@@ -217,6 +218,7 @@ void ReqProc(char *rcv_buf,char *send_buf, int len)
 	        			STRCAT(send_buf,"APPass",APPass,",");
 	        			STRCAT(send_buf,"TCPPortNum",TCPPortNum,",");
 	        			STRCAT(send_buf,"ddnsserver",ddnsserver,",");
+	        			STRCAT(send_buf,"IpUpdateURL",IpUpdateURL,",");
 	        			STRCAT(send_buf,"PrimDomain",PrimDomain,",");
 	        			STRCAT(send_buf,"SecDomain",SecDomain,",");
 	        			STRCAT(send_buf,"ddnsuser",ddnsuser,",");
@@ -238,6 +240,23 @@ void ReqProc(char *rcv_buf,char *send_buf, int len)
 	        	}
 
 	        }//End of Update Request
+	        else if(strcmp(jsonObjVal,"SysInfo")==0)//System Info Request
+	        {
+	        	if((jsonget(rcv_buf,jtokens,"StatPass",jsonObjVal,r)!=-1)&&
+   					(strcmp(jsonObjVal,StatPass)==0))
+	        	{
+	        		//send system information value
+	        		strcpy(send_buf,"{ \"ReqResp\":\"SysInfo\"");
+	        		STRCAT(send_buf,"HWVer",HWVER,",");
+	        		STRCAT(send_buf,"FWVer",FWVER,",");
+	        		STRCAT(send_buf,"SerialNum",SerialNum,"}");
+	        	}
+	        	else
+	        	{
+	        		strcpy(send_buf,"Password Error");
+	        	}
+
+	        }
 	        else
 	        {
 	        	strcpy(send_buf,"Unknown Request");

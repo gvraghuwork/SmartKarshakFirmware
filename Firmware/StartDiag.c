@@ -34,19 +34,25 @@ char	ipgetURL[25];
 char	DnsUpdateInterval[6];
 uint32_t DnsupdateInterval;
 char 	MD5ddnspass[40];
+char 	IpUpdateURL[100];
+char	SerialNum[25];
 
 void SysStart(void *pvParameters)
 {
-	jsmn_parser SysConfParser;
-	jsmntok_t	SysConfTokens[50];
-	char 	SysConfString[FilBufSize+1];
-	static int numofBytes, btncnt;
+	jsmn_parser SysConfParser,SerialNumParser;
+	jsmntok_t	SysConfTokens[50],SerialNumTokens[20];
+	char 	SysConfString[FilBufSize+1],SerialNumString[FilBufSize+1];
+	static int numofBytes, btncnt,SerialNumofBytes;
 	int jsonstat;
 	spiflash_read(DataStartAddr,(uint8_t *)SysConfString,FilBufSize);
 	numofBytes = StringSize((uint8_t *)SysConfString);
 	SysConfString[numofBytes] = 0;	//End of the string
+	spiflash_read(SerialNumAddr,(uint8_t *)SerialNumString,FilBufSize);
+	SerialNumofBytes = StringSize((uint8_t *)SerialNumString);
+	SerialNumString[SerialNumofBytes] = 0;	//End of the string
 	gpio_enable(UserPBPin,GPIO_INPUT);
 	btncnt = 0;
+	static int cnttemp;
 	while(1)
 	{
 		SysDelayMs(2000);
@@ -123,6 +129,7 @@ void SysStart(void *pvParameters)
 					||(jsonget((const char *)SysConfString,SysConfTokens,"TCPPortNum",TCPPortNum,jsonstat)==-1)
 					||(jsonget((const char *)SysConfString,SysConfTokens,"StatPass",StatPass,jsonstat)==-1)
 					||(jsonget((const char *)SysConfString,SysConfTokens,"ConPass",ConPass,jsonstat)==-1)
+					||(jsonget((const char *)SysConfString,SysConfTokens,"IpUpdateURL",ddnsserver,jsonstat)==-1)
 					||(jsonget((const char *)SysConfString,SysConfTokens,"ddnsserver",ddnsserver,jsonstat)==-1)
 					||(jsonget((const char *)SysConfString,SysConfTokens,"PrimDomain",PrimDomain,jsonstat)==-1)
 					||(jsonget((const char *)SysConfString,SysConfTokens,"SecDomain",SecDomain,jsonstat)==-1)
@@ -143,6 +150,10 @@ void SysStart(void *pvParameters)
 				MD5Calculate(ddnspass,MD5ddnspass);
 				TCPportNum = atoi(TCPPortNum);
 				DnsupdateInterval = 60*atoi(DnsUpdateInterval);
+				jsmn_init(&SerialNumParser);
+				jsonstat = jsmn_parse(&SerialNumParser,(const char *)SerialNumString,SerialNumofBytes,SerialNumTokens,
+											(sizeof(SerialNumTokens)/sizeof(SerialNumTokens[0])));
+				jsonget((const char *)SerialNumString,SerialNumTokens,"SerialNum",SerialNum,jsonstat);
 			//	printf("\n MD5 key for Pass \"%s\" = %s",ddnspass,MD5ddnspass);
 				HardwareMainInit();
 				SysMainStart();

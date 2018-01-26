@@ -13,6 +13,7 @@
 #include <stdio.h>
 
 #define DataStartAddr  	0x200000UL
+#define	SerialNumAddr	0x204000UL
 #define DataSize  		0x200
 
 #include "spiflash.h"
@@ -41,8 +42,8 @@ void SafeStopMotor(void *);				//defined in ReqProc.c
 #define 	FilBufSize		1024
 #define		DiagPin			2
 #define		UserPBPin		0
-#define 	StartRelay		15
-#define 	StopRelay		4
+#define 	StartRelay		4
+#define 	StopRelay		15
 #define 	RelayOnTime		1000
 #define		MotStatPin		5
 #define		PhAPin			14
@@ -75,6 +76,8 @@ extern char		ipgetURL[];
 extern char		DnsUpdateInterval[];
 extern uint32_t DnsupdateInterval;
 extern char 	MD5ddnspass[];
+extern char 	IpUpdateURL[];
+extern char 	SerialNum[];
 
 extern int16_t	MotTmOutCntr;		//This is the Motor time out counter if not attended the Motor will be automatically turned off
 									//This counter is declared in ReqProc.c, it is incremented and checked for time out.
