@@ -17,7 +17,6 @@
 
 #include "SysInit.h"
 #include "jsmn.h"
-#include "ReqProc.h"
 
 jsmn_parser jparse;
 jsmntok_t jtokens[50]; /* We expect no more than 128 tokens */
@@ -172,40 +171,23 @@ void ReqProc(char *rcv_buf,char *send_buf, int len)
 	        			||(jsonget(rcv_buf,jtokens,"TCPPortNum",TCPPortNum,r)==-1)
 	        			||(jsonget(rcv_buf,jtokens,"StatPass",StatPass,r)==-1)
 	        			||(jsonget(rcv_buf,jtokens,"ConPass",ConPass,r)==-1)
-	        			||(jsonget(rcv_buf,jtokens,"ddnsserver",ddnsserver,r)==-1)
+	        			||(jsonget(rcv_buf,jtokens,"MqttServer",MqttServer,r)==-1)
+	        			||(jsonget(rcv_buf,jtokens,"MqttUserName",MqttUserName,r)==-1)
+	        			||(jsonget(rcv_buf,jtokens,"MqttUserPass",MqttUserPass,r)==-1)
+	        	/*		||(jsonget(rcv_buf,jtokens,"ddnsserver",ddnsserver,r)==-1)
 	        			||(jsonget(rcv_buf,jtokens,"PrimDomain",PrimDomain,r)==-1)
 	        			||(jsonget(rcv_buf,jtokens,"SecDomain",SecDomain,r)==-1)
 	        			||(jsonget(rcv_buf,jtokens,"ddnsuser",ddnsuser,r)==-1)
 	        			||(jsonget(rcv_buf,jtokens,"ddnspass",ddnspass,r)==-1)
 	        			||(jsonget(rcv_buf,jtokens,"ipgetURL",ipgetURL,r)==-1)
 	        			||(jsonget(rcv_buf,jtokens,"DnsUpdateInterval",DnsUpdateInterval,r)==-1)
-	        			||(jsonget(rcv_buf,jtokens,"IpUpdateURL",IpUpdateURL,r)==-1)
+	        			||(jsonget(rcv_buf,jtokens,"IpUpdateURL",IpUpdateURL,r)==-1) */
 						)
 	        		{
 
-	        			/*strcat(send_buf,"SysPass");strcat(send_buf,"\" : \"");	strcat(send_buf,SysPass);strcat(send_buf,"\" , \"");
-	        			strcat(send_buf,"StatPass");strcat(send_buf,"\" : \"");	strcat(send_buf,StatPass);strcat(send_buf,"\" , \"");
-	        			strcat(send_buf,"ConPass");strcat(send_buf,"\" : \"");	strcat(send_buf,ConPass);strcat(send_buf,"\" , \"");
-	        			strcat(send_buf,"APName");strcat(send_buf,"\" : \"");	strcat(send_buf,APName);strcat(send_buf,"\" , \"");
-	        			strcat(send_buf,"APPass");strcat(send_buf,"\" : \"");	strcat(send_buf,APPass);strcat(send_buf,"\" , \"");
-
-	        			strcat(send_buf,APName);strcat(send_buf,"\" : \"");	strcat(send_buf,APPass);strcat(send_buf,"\" , \"");
-	        			strcat(send_buf,APName);strcat(send_buf,"\" : \"");	strcat(send_buf,APPass);strcat(send_buf,"\" , \"");
-	        			strcat(send_buf,APName);strcat(send_buf,"\" : \"");	strcat(send_buf,APPass);strcat(send_buf,"\" , \"");
-	        			strcat(send_buf,APName);strcat(send_buf,"\" : \"");	strcat(send_buf,APPass);strcat(send_buf,"\" , \"");
-	        			strcat(send_buf,APName);strcat(send_buf,"\" : \"");	strcat(send_buf,APPass);strcat(send_buf,"\" , \"");
-	        			strcat(send_buf,APName);strcat(send_buf,"\" : \"");	strcat(send_buf,APPass);strcat(send_buf,"\" , \"");
-	        			strcat(send_buf,APName);strcat(send_buf,"\" : \"");	strcat(send_buf,APPass);strcat(send_buf,"\" , \"");
-	        			strcat(send_buf,APName);strcat(send_buf,"\" : \"");	strcat(send_buf,APPass);strcat(send_buf,"\" , \"");
-	        			strcat(send_buf,APName);strcat(send_buf,"\" : \"");	strcat(send_buf,APPass);strcat(send_buf,"\" , \"");
-	        			strcat(send_buf,APName);strcat(send_buf,"\" : \"");	strcat(send_buf,APPass);strcat(send_buf,"\" , \"");
-		*/
 	        			strcpy(send_buf,"Insufficient Configuration Data");
-	        	//		SysDelayMs(500);
-	        	//		printf("Data Received : \n%s",rcv_buf);
-	        			SysDelayMs(500);
-	        	//		SysDelayMs(500);
-	        		}
+	          			SysDelayMs(500);
+	           		}
 	        		else
 	        		{
 	        			strcpy(send_buf,"{ \"");strcat(send_buf,"ReqResp");strcat(send_buf,"\" : \"");strcat(send_buf,"Update");strcat(send_buf,"\" ," );
@@ -217,14 +199,17 @@ void ReqProc(char *rcv_buf,char *send_buf, int len)
 	        			STRCAT(send_buf,"APName",APName,",");
 	        			STRCAT(send_buf,"APPass",APPass,",");
 	        			STRCAT(send_buf,"TCPPortNum",TCPPortNum,",");
-	        			STRCAT(send_buf,"ddnsserver",ddnsserver,",");
+	        			STRCAT(send_buf,"MqttServer",MqttServer,",");
+	        			STRCAT(send_buf,"MqttServer",MqttUserName,",");
+	        			STRCAT(send_buf,"MqttUserPass",MqttUserPass," } ");
+	        /*			STRCAT(send_buf,"ddnsserver",ddnsserver,",");
 	        			STRCAT(send_buf,"IpUpdateURL",IpUpdateURL,",");
 	        			STRCAT(send_buf,"PrimDomain",PrimDomain,",");
 	        			STRCAT(send_buf,"SecDomain",SecDomain,",");
 	        			STRCAT(send_buf,"ddnsuser",ddnsuser,",");
 	        			STRCAT(send_buf,"ddnspass",ddnspass,",");
 	        			STRCAT(send_buf,"ipgetURL",ipgetURL,",");
-	        			STRCAT(send_buf,"DnsUpdateInterval",DnsUpdateInterval," } ");
+	        			STRCAT(send_buf,"DnsUpdateInterval",DnsUpdateInterval," } "); */
 
 	        			printf("\nNew System Configuration = %s",send_buf);
 	        			spiflash_write(DataStartAddr,(uint8_t *)send_buf,strlen(send_buf));

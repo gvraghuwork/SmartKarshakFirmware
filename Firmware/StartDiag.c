@@ -25,6 +25,14 @@ char 	APName[25];
 char 	APPass[25];
 char	TCPPortNum[6];
 uint16_t TCPportNum;
+char	MqttServer[25];
+char	MqttUserName[25];
+char	MqttUserPass[25];
+char	SerialNum[25];
+char	ClientID[25];
+char	SubTopic[25];
+char	PubTopic[25];
+/*
 char	ddnsserver[25];
 char	PrimDomain[25];
 char	SecDomain[25];
@@ -35,7 +43,8 @@ char	DnsUpdateInterval[6];
 uint32_t DnsupdateInterval;
 char 	MD5ddnspass[40];
 char 	IpUpdateURL[100];
-char	SerialNum[25];
+*/
+
 
 void SysStart(void *pvParameters)
 {
@@ -52,7 +61,7 @@ void SysStart(void *pvParameters)
 	SerialNumString[SerialNumofBytes] = 0;	//End of the string
 	gpio_enable(UserPBPin,GPIO_INPUT);
 	btncnt = 0;
-	static int cnttemp;
+//	static int cnttemp;
 	while(1)
 	{
 		SysDelayMs(2000);
@@ -129,14 +138,17 @@ void SysStart(void *pvParameters)
 					||(jsonget((const char *)SysConfString,SysConfTokens,"TCPPortNum",TCPPortNum,jsonstat)==-1)
 					||(jsonget((const char *)SysConfString,SysConfTokens,"StatPass",StatPass,jsonstat)==-1)
 					||(jsonget((const char *)SysConfString,SysConfTokens,"ConPass",ConPass,jsonstat)==-1)
-					||(jsonget((const char *)SysConfString,SysConfTokens,"IpUpdateURL",ddnsserver,jsonstat)==-1)
+					||(jsonget((const char *)SysConfString,SysConfTokens,"MqttServer",MqttServer,jsonstat)==-1)
+					||(jsonget((const char *)SysConfString,SysConfTokens,"MqttUserName",MqttUserName,jsonstat)==-1)
+					||(jsonget((const char *)SysConfString,SysConfTokens,"MqttUserPass",MqttUserPass,jsonstat)==-1)
+			/*		||(jsonget((const char *)SysConfString,SysConfTokens,"IpUpdateURL",ddnsserver,jsonstat)==-1)
 					||(jsonget((const char *)SysConfString,SysConfTokens,"ddnsserver",ddnsserver,jsonstat)==-1)
 					||(jsonget((const char *)SysConfString,SysConfTokens,"PrimDomain",PrimDomain,jsonstat)==-1)
 					||(jsonget((const char *)SysConfString,SysConfTokens,"SecDomain",SecDomain,jsonstat)==-1)
 					||(jsonget((const char *)SysConfString,SysConfTokens,"ddnsuser",ddnsuser,jsonstat)==-1)
 					||(jsonget((const char *)SysConfString,SysConfTokens,"ddnspass",ddnspass,jsonstat)==-1)
 					||(jsonget((const char *)SysConfString,SysConfTokens,"ipgetURL",ipgetURL,jsonstat)==-1)
-					||(jsonget((const char *)SysConfString,SysConfTokens,"DnsUpdateInterval",DnsUpdateInterval,jsonstat)==-1)
+					||(jsonget((const char *)SysConfString,SysConfTokens,"DnsUpdateInterval",DnsUpdateInterval,jsonstat)==-1) */
 			    			)
 			{
 				if(SysDebugOn == 1)
@@ -147,13 +159,17 @@ void SysStart(void *pvParameters)
 			}
 			else
 			{
+			/*
 				MD5Calculate(ddnspass,MD5ddnspass);
 				TCPportNum = atoi(TCPPortNum);
-				DnsupdateInterval = 60*atoi(DnsUpdateInterval);
+				DnsupdateInterval = 60*atoi(DnsUpdateInterval); */
 				jsmn_init(&SerialNumParser);
 				jsonstat = jsmn_parse(&SerialNumParser,(const char *)SerialNumString,SerialNumofBytes,SerialNumTokens,
 											(sizeof(SerialNumTokens)/sizeof(SerialNumTokens[0])));
 				jsonget((const char *)SerialNumString,SerialNumTokens,"SerialNum",SerialNum,jsonstat);
+				sprintf(ClientID,"%s_Hard",SerialNum);
+				sprintf(SubTopic,"%s_Con",SerialNum);
+				sprintf(PubTopic,"%s_Info",SerialNum);
 			//	printf("\n MD5 key for Pass \"%s\" = %s",ddnspass,MD5ddnspass);
 				HardwareMainInit();
 				SysMainStart();
@@ -258,8 +274,9 @@ void SysMainStart(void)
 
 	DiagLedDur = 1000;		//Change Blink duration if network is connected.
 	xTaskCreate(&ClearRelays,"Clear Relays..",128, NULL , tskIDLE_PRIORITY , &xHandleClrRlys);
-	xTaskCreate(&SOCKET_SERVER_Start,"Socket ServerStart", 256,(void *)0,2,NULL);
-	xTaskCreate(&http_get_task, "get_task", 1024, NULL, 3, NULL);
+//	xTaskCreate(&SOCKET_SERVER_Start,"Socket ServerStart", 256,(void *)0,2,NULL);
+//	xTaskCreate(&http_get_task, "get_task", 1024, NULL, 3, NULL);
+	xTaskCreate(&MqttTask,"MQTT Client Start", 1024,NULL,2,NULL);
 	xTaskCreate(&SafeStopMotor,"Motor Safe Stop",256,NULL,4,NULL);
 
 }

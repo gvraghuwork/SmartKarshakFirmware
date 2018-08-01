@@ -16,6 +16,8 @@
 #define	SerialNumAddr	0x204000UL
 #define DataSize  		0x200
 
+#define		BufSize			1024
+
 #include "spiflash.h"
 
 #define	SPIFFS_USE_MAGIC	0
@@ -29,16 +31,18 @@ void ClearRelays(void *);				//defined in ReqProc.c
 void WaitForConnect(void *);			//defined in Smart_Irrig_main.c
 void PwrStatRead(void *);				//defined in Smart_Irrig_main.c
 void DiagTask(void *);					//defined in StartDiag.c
-int StringSize(uint8_t *);					//defined in Utils.c
+int  StringSize(uint8_t *);				//defined in Utils.c
 void SysSetupStart(void);				//defined in StartDiag.c
 void MD5Calculate( const char *, char *);//defined in Utils.c
 void SafeStopMotor(void *);				//defined in ReqProc.c
+void MqttTask(void *);					//defind in MqttClient.c
 
 #define WIFI_SSID	"IoTeky"
 #define WIFI_PASS	""
 #define	AP_NAME		"Smart Karshak"
 #define	AP_PASS		"1234567890"
 
+#define		MQTT_PORT		1883
 #define 	FilBufSize		1024
 #define		DiagPin			2
 #define		UserPBPin		0
@@ -67,6 +71,14 @@ extern char 	APName[];
 extern char 	APPass[];
 extern char		TCPPortNum[];
 extern uint16_t TCPportNum;
+extern char		MqttServer[];
+extern char		MqttUserName[];
+extern char 	MqttUserPass[];
+extern char 	SerialNum[];
+extern char 	ClientID[];
+extern char		SubTopic[];
+extern char		PubTopic[];
+/*
 extern char		ddnsserver[];
 extern char		PrimDomain[];
 extern char		SecDomain[];
@@ -77,7 +89,9 @@ extern char		DnsUpdateInterval[];
 extern uint32_t DnsupdateInterval;
 extern char 	MD5ddnspass[];
 extern char 	IpUpdateURL[];
-extern char 	SerialNum[];
+*/
+extern char rcv_buffer[];  //declared in MqttClient.c
+extern char send_buffer[]; //Declared in MqttClient.c
 
 extern int16_t	MotTmOutCntr;		//This is the Motor time out counter if not attended the Motor will be automatically turned off
 									//This counter is declared in ReqProc.c, it is incremented and checked for time out.
@@ -111,4 +125,6 @@ extern TaskHandle_t xHandleClrRlys;  //it is handle for ClearRelays() function d
 #include "lwip/netdb.h"
 #include "lwip/dns.h"
 #include "lwip/apps/mdns.h"
+
+#include "ReqProc.h"
 #endif /* SYSINIT_H_ */

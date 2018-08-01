@@ -25,12 +25,7 @@
 
 #include "ReqProc.h"
 
-#define		BufSize			1024
-
 struct tcp_pcb *tcp_pcb;
-
-char tcp_rcv_buffer[BufSize];
-char tcp_send_buffer[BufSize];
 
 extern int16_t	MotTmOutCntr;		//Motor Timout counter
 
@@ -40,8 +35,8 @@ static void close_conn (struct tcp_pcb *pcb )
     tcp_sent(pcb, NULL);
     tcp_recv(pcb, NULL);
     tcp_close(pcb);
-    bzero(tcp_send_buffer,BufSize);
-    bzero(tcp_rcv_buffer,BufSize);
+    bzero(send_buffer,BufSize);
+    bzero(rcv_buffer,BufSize);
 }
 static err_t echo_recv( void *arg, struct tcp_pcb *pcb, struct pbuf *p, err_t err )
 {
@@ -57,21 +52,21 @@ static err_t echo_recv( void *arg, struct tcp_pcb *pcb, struct pbuf *p, err_t er
 
         for( i=0; i<len; i++ )
         {
-            tcp_rcv_buffer[i] = pc[i];
+            rcv_buffer[i] = pc[i];
         }
-        tcp_rcv_buffer[i] = 0;
+        rcv_buffer[i] = 0;
         if(SysDebugOn == 1)
-        	printf("\n%s",tcp_rcv_buffer);
+        	printf("\n%s",rcv_buffer);
 
         pbuf_free(p);
 
-        ReqProc(tcp_rcv_buffer,tcp_send_buffer,len);
+        ReqProc(rcv_buffer,send_buffer,len);
         do			//count number of characters in the buffer
         {
         	i++;
-        }while(tcp_send_buffer[i]!=0);
+        }while(send_buffer[i]!=0);
 
-   		tcp_write(pcb,tcp_send_buffer,i,0);
+   		tcp_write(pcb,send_buffer,i,0);
         tcp_sent(pcb, NULL);
         close_conn( pcb );
      }
@@ -102,6 +97,7 @@ static err_t echo_accept(void *arg, struct tcp_pcb *pcb, err_t err )
 void SOCKET_SERVER_Start (void *pvParameters )
 {
 	tcp_pcb = tcp_new();
+	/*
 	if((uint8_t *)pvParameters == 0)
 	{
 		do
@@ -113,6 +109,7 @@ void SOCKET_SERVER_Start (void *pvParameters )
 			(netif_ip6_addr_state(netif_default,1)!=0x30));
 		tcp_bind(tcp_pcb,netif_ip_addr6(netif_default,1), TCPportNum);
 	}
+	*/
 	if((uint8_t *)pvParameters == 1)
 	{
 		tcp_bind(tcp_pcb,IP4_ADDR_ANY, 8080);
