@@ -276,7 +276,7 @@ void SysMainStart(void)
 	xTaskCreate(&ClearRelays,"Clear Relays..",128, NULL , tskIDLE_PRIORITY , &xHandleClrRlys);
 //	xTaskCreate(&SOCKET_SERVER_Start,"Socket ServerStart", 256,(void *)0,2,NULL);
 //	xTaskCreate(&http_get_task, "get_task", 1024, NULL, 3, NULL);
-	xTaskCreate(&MqttTask,"MQTT Client Start", 1024,NULL,2,NULL);
+	xTaskCreate(&MqttTask,"MQTT Client Start", 2048,NULL,2,NULL);
 	xTaskCreate(&SafeStopMotor,"Motor Safe Stop",256,NULL,4,NULL);
 
 }
