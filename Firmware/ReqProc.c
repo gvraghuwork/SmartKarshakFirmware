@@ -200,7 +200,7 @@ void ReqProc(char *rcv_buf,char *send_buf, int len)
 	        			STRCAT(send_buf,"APPass",APPass,",");
 	        			STRCAT(send_buf,"TCPPortNum",TCPPortNum,",");
 	        			STRCAT(send_buf,"MqttServer",MqttServer,",");
-	        			STRCAT(send_buf,"MqttServer",MqttUserName,",");
+	        			STRCAT(send_buf,"MqttUserName",MqttUserName,",");
 	        			STRCAT(send_buf,"MqttUserPass",MqttUserPass," } ");
 	        /*			STRCAT(send_buf,"ddnsserver",ddnsserver,",");
 	        			STRCAT(send_buf,"IpUpdateURL",IpUpdateURL,",");
@@ -213,6 +213,13 @@ void ReqProc(char *rcv_buf,char *send_buf, int len)
 
 	        			printf("\nNew System Configuration = %s",send_buf);
 	        			spiflash_write(DataStartAddr,(uint8_t *)send_buf,strlen(send_buf));
+	        			if((jsonget(rcv_buf,jtokens,"SerialNum",SerialNum,r)!=-1))
+	        			{
+	        				printf("\n Serial Number is being loaded....");
+	        				strcpy(send_buf,"{ \"SerialNum\":\"");strcat(send_buf,SerialNum);strcat(send_buf,"\" }");
+	        				spiflash_erase_sector(SerialNumAddr);
+	        				spiflash_write(SerialNumAddr,(uint8_t *)send_buf,strlen(send_buf));
+	        			}
 	        			printf("\n New configuration is updated...");
 	        			printf("\n System is restarting......");
 	        			SysDelayMs(1000);

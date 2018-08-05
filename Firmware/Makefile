@@ -1,5 +1,5 @@
 PROJECT_NAME	= SmartKarshakFirmware
-FWVER			= F2.0.1
+FWVER			= F2.0.2
 HWVER			= H0.1
 
 PROGRAM=$(PROJECT_NAME)--$(HWVER)-$(FWVER)
