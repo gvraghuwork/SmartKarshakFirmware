@@ -8,7 +8,7 @@
 
 #include "SysInit.h"
 
-int SysDebugOn = 1;
+int SysDebugOn = 0;
 int DiagLedDur	= 250;
 void WaitForConnect(void *pvParameters)
 {
