@@ -44,8 +44,8 @@ void SafeStopMotor(void *pvParameters)
 		{
 			if((MStatus == true) && (OnbyApp == true))  //Motor is on and turned on by App.
 			{
-			gpio_write(StopRelay,1);
-			xTaskNotifyGive(xHandleClrRlys);
+	//		gpio_write(StopRelay,1);
+	//		xTaskNotifyGive(xHandleClrRlys);
 			printf("\nMotor is turned Off as it is not attended by the App....");
 			OnbyApp = false;
 			}
@@ -221,15 +221,16 @@ void ReqProc(char *rcv_buf,char *send_buf, int len)
 	        				spiflash_write(SerialNumAddr,(uint8_t *)send_buf,strlen(send_buf));
 	        			}
 	        			printf("\n New configuration is updated...");
-	        			printf("\n System is restarting......");
-	        			SysDelayMs(1000);
-	        			sdk_system_restart();
+
 	        		}
 	        	}
 	        	else
 	        	{
 	        		strcpy(send_buf,"Password Error");
 	        	}
+    			printf("\n System is restarting......");
+    			SysDelayMs(1000);
+    			sdk_system_restart();
 
 	        }//End of Update Request
 	        else if(strcmp(jsonObjVal,"SysInfo")==0)//System Info Request

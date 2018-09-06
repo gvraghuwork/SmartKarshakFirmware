@@ -93,7 +93,7 @@ void MqttTask(void *pvParameters)
         mqttdata.clientID.cstring   = ClientID;
         mqttdata.username.cstring   = MqttUserName;
         mqttdata.password.cstring   = MqttUserPass;
-        mqttdata.keepAliveInterval  = 10;
+        mqttdata.keepAliveInterval  = 60;
         mqttdata.cleansession   = 0;
         if(SysDebugOn==1)
         	printf("\nSend MQTT Connect....");
@@ -150,6 +150,6 @@ void MqttTask(void *pvParameters)
 		printf("\nConnection Dropped, request restarted....");
 	mqtt_network_disconnect(&network);
 	taskYIELD();
-	SysDelayMs(1000);
+	SysDelayMs(30000);
 	}//End of Main While Loop
 }
